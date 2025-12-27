@@ -1,0 +1,15 @@
+# Python dependencies for Anti-Sleep Driver Assist System
+
+# Computer vision and image processing
+opencv-python>=4.5.0
+
+# Numerical computing
+numpy>=1.21.0
+
+# Machine learning
+tensorflow>=2.8.0
+
+# Serial communication (for ESP32)
+pyserial>=3.5
+
+

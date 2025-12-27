@@ -1,3 +1,3 @@
-idf_component_register(SRCS "blink_example_main.c"
+idf_component_register(SRCS "drowsiness_alert_main.c"
                        INCLUDE_DIRS "."
-                       REQUIRES driver esp_driver_uart)
+                       REQUIRES drowsiness_alert)
