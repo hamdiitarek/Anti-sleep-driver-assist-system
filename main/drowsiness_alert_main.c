@@ -7,6 +7,8 @@
 
 #include <stdio.h>
 #include "esp_log.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "led_control.h"
 #include "buzzer.h"
 #include "serial_handler.h"
@@ -58,7 +60,13 @@ void app_main(void)
     // Create FreeRTOS Tasks
     // ========================================================================
     
+    // Start serial handler first (higher priority)
     serial_handler_start();
+    
+    // Small delay to ensure serial handler is ready
+    vTaskDelay(pdMS_TO_TICKS(100));
+    
+    // Start alert task
     alert_task_start();
     
     ESP_LOGI(TAG, "System running - Ready to receive commands");

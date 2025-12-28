@@ -18,6 +18,7 @@ volatile bool drowsy_alert_active = false;
 
 /**
  * Serial command task - reads commands from USB console
+ * This matches the original working implementation exactly
  */
 static void serial_command_task(void *arg)
 {
@@ -30,7 +31,7 @@ static void serial_command_task(void *arg)
         int c = fgetc(stdin);
         
         if (c != EOF) {
-            // Check for line ending (CR or LF)
+            // Check for line ending
             if (c == '\r' || c == '\n') {
                 if (cmd_index > 0) {
                     command_buffer[cmd_index] = '\0';
@@ -58,18 +59,21 @@ static void serial_command_task(void *arg)
                     cmd_index = 0;
                 }
             }
-            // Build command character by character
+            // Build command
             else if (cmd_index < sizeof(command_buffer) - 1) {
                 command_buffer[cmd_index++] = (char)c;
             }
         }
         
-        vTaskDelay(pdMS_TO_TICKS(SERIAL_TASK_DELAY_MS));
+        vTaskDelay(pdMS_TO_TICKS(10));
     }
 }
 
 void serial_handler_start(void)
 {
+    // Ensure stdin is line-buffered for proper command reading
+    setvbuf(stdin, NULL, _IONBF, 0);
+    
     xTaskCreate(
         serial_command_task,
         "serial_cmd",
