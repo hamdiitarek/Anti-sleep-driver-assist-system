@@ -27,14 +27,15 @@ Anti-sleep-driver-assist-system/
 │
 ├── main/                        # ESP32 firmware (ESP-IDF standard name)
 │   ├── drowsiness_alert_main.c  # Main ESP32 application
-│   ├── CMakeLists.txt
-│   └── components/
-│       └── drowsiness_alert/    # ESP-IDF component
-│           ├── led_control.h/c  # LED control module
-│           ├── buzzer.h/c       # Buzzer control module
-│           ├── serial_handler.h/c  # Serial communication
-│           ├── alert_task.h/c   # Alert task
-│           └── config.h         # Configuration
+│   └── CMakeLists.txt
+│
+├── components/                  # ESP-IDF custom components
+│   └── drowsiness_alert/        # Drowsiness alert component
+│       ├── led_control.h/c      # LED control module
+│       ├── buzzer.h/c           # Buzzer control module
+│       ├── serial_handler.h/c   # Serial communication
+│       ├── alert_task.h/c       # Alert task
+│       └── config.h             # Configuration
 │
 └── notebooks/                   # Jupyter notebooks
     └── model_training.ipynb    # Model training notebook
